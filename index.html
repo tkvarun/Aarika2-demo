@@ -3,919 +3,759 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aarika Tea & Café | બોલે તો અપના Cafe</title>
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@500;700&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
+  <title>For My Favorite Person ❤️</title>
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      --bg-dark: #03180e;
-      --bg-forest: #072a1a;
-      --primary-green: #0a4228;
-      --accent-gold: #e5b958;
-      --accent-gold-glow: rgba(229, 185, 88, 0.35);
+      --bg-gradient: linear-gradient(135deg, #fff0f3, #ffd1dc, #ffccd5);
+      --primary: #ff4d6d;
+      --primary-dark: #c9184a;
       --card-bg: rgba(255, 255, 255, 0.95);
-      --card-dark: rgba(7, 42, 26, 0.7);
-      --text-light: #f5f9f6;
-      --text-dark: #122118;
-      --text-muted: #64756c;
-      --border-gold: rgba(229, 185, 88, 0.35);
+      --text-main: #590d22;
+      --text-muted: #800f2f;
+      --shadow: 0 14px 40px rgba(255, 77, 109, 0.22);
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--text-main);
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient Botanical Background Canvas */
-    .creative-bg-pattern {
+    /* Music Player Floating Disc */
+    .music-btn {
       position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 25%, #0e4c2f 0%, #062617 50%, #020f09 100%);
-      overflow: hidden;
-    }
-
-    .creative-bg-pattern::before {
-      content: '';
-      position: absolute;
-      width: 750px;
-      height: 750px;
-      top: -120px;
-      left: -180px;
-      background: radial-gradient(circle, rgba(229, 185, 88, 0.12), transparent 70%);
-      border-radius: 50%;
-      filter: blur(60px);
-    }
-
-    .creative-bg-pattern::after {
-      content: '';
-      position: absolute;
-      width: 800px;
-      height: 800px;
-      bottom: -150px;
-      right: -200px;
-      background: radial-gradient(circle, rgba(14, 76, 47, 0.35), transparent 70%);
-      border-radius: 50%;
-      filter: blur(70px);
-    }
-
-    canvas#canvas-particles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Top Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(3, 24, 14, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    nav {
-      max-width: 1240px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.9rem 2rem;
-    }
-
-    .logo-container {
+      top: 20px;
+      right: 20px;
+      background: white;
+      border: 2px solid #ffccd5;
+      padding: 10px 16px;
+      border-radius: 50px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-light);
-    }
-
-    .logo-badge {
-      width: 44px;
-      height: 44px;
-      border: 2px dashed var(--accent-gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      background: #ffffff;
-      color: var(--primary-green);
-      box-shadow: 0 0 12px var(--accent-gold-glow);
-    }
-
-    .logo-text h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: 0.5px;
-    }
-
-    .logo-text span {
-      font-family: 'Noto Sans Gujarati', sans-serif;
-      font-size: 0.8rem;
-      color: var(--accent-gold);
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-light);
-      font-size: 0.88rem;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 100;
       font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      transition: color 0.3s;
-      position: relative;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent-gold);
-    }
-
-    .nav-btn {
-      background: var(--accent-gold);
-      color: var(--text-dark);
-      padding: 0.65rem 1.4rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.85rem;
-      box-shadow: 0 4px 15px var(--accent-gold-glow);
-      transition: transform 0.2s, background 0.3s;
-    }
-
-    .nav-btn:hover {
-      transform: translateY(-2px);
-      background: #ffd369;
-    }
-
-    /* Page Content Sections */
-    .page-section {
-      display: none;
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 6rem;
-      animation: fadeIn 0.4s ease forwards;
-    }
-
-    .page-section.active-page {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero / Home View */
-    .hero-center {
-      text-align: center;
-      max-width: 860px;
-      margin: 2rem auto 4rem;
-    }
-
-    .brand-emblem-wrap {
-      width: 190px;
-      height: 190px;
-      margin: 0 auto 2.2rem;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 8px;
-      border: 4px solid var(--accent-gold);
-      box-shadow: 0 0 35px var(--accent-gold-glow), 0 12px 30px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      animation: emblemFloat 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes emblemFloat {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-10px); }
-    }
-
-    .dotted-ring {
-      position: absolute;
-      inset: 6px;
-      border: 2px dashed #0a4228;
-      border-radius: 50%;
-      animation: rotateRing 30s linear infinite;
-    }
-
-    @keyframes rotateRing {
-      100% { transform: rotate(360deg); }
-    }
-
-    .emblem-icon {
-      font-size: 3.2rem;
-      color: var(--primary-green);
-    }
-
-    .emblem-text h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1rem;
-      color: var(--primary-green);
-      font-weight: 700;
-    }
-
-    .emblem-text span {
-      font-family: 'Noto Sans Gujarati', sans-serif;
-      font-size: 0.8rem;
-      color: var(--text-dark);
-      font-weight: 700;
-    }
-
-    .hero-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 3.4rem;
-      color: var(--accent-gold);
-      line-height: 1.15;
-      margin-bottom: 0.8rem;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
-    }
-
-    .hero-gujarati-pill {
-      font-family: 'Noto Sans Gujarati', sans-serif;
-      display: inline-block;
-      background: rgba(229, 185, 88, 0.15);
-      color: #fff;
-      border: 1px solid var(--accent-gold);
-      padding: 0.35rem 1.4rem;
-      border-radius: 30px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-sub {
-      font-size: 1.1rem;
-      color: #cadad1;
-      line-height: 1.7;
-      margin-bottom: 2.2rem;
-    }
-
-    .hero-action-btns {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-gold {
-      background: var(--accent-gold);
-      color: var(--text-dark);
-      padding: 0.85rem 2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: all 0.3s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-gold:hover {
-      background: #ffd369;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border: 2px solid var(--accent-gold);
-      color: var(--accent-gold);
-      padding: 0.8rem 2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: all 0.3s;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .btn-outline:hover {
-      background: rgba(229, 185, 88, 0.15);
-      transform: translateY(-2px);
-    }
-
-    /* Section Headers */
-    .section-title {
-      text-align: center;
-      margin-bottom: 3.2rem;
-    }
-
-    .section-title h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--accent-gold);
-      font-size: 2.2rem;
-      letter-spacing: 2px;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-title p {
-      color: #9eb5a9;
-      font-size: 1rem;
-    }
-
-    /* Cards Grids */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 2rem;
-    }
-
-    .menu-card {
-      background: var(--card-bg);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--border-gold);
-      transition: all 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .menu-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 42px var(--accent-gold-glow);
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--primary-green);
-      color: var(--accent-gold);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.3rem 0.8rem;
-      border-radius: 50px;
-      border: 1px solid var(--accent-gold);
-      z-index: 2;
-    }
-
-    .card-img {
-      height: 180px;
-      background: #eef3ef;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.8rem;
-      color: var(--primary-green);
-    }
-
-    .card-content {
-      padding: 1.5rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .card-content h4 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 0.4rem;
-    }
-
-    .card-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-      line-height: 1.5;
-    }
-
-    .card-price {
-      color: var(--primary-green);
-      font-weight: 800;
-      font-size: 1.25rem;
-      margin-top: auto;
-      margin-bottom: 1rem;
-    }
-
-    .btn-card {
-      background: var(--primary-green);
-      color: #ffffff;
-      border: none;
-      padding: 0.7rem 1.4rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .btn-card:hover {
-      background: var(--accent-gold);
-      color: var(--text-dark);
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 0.8rem;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      background: rgba(7, 42, 26, 0.8);
-      color: #fff;
-      border: 1px solid var(--border-gold);
-      padding: 0.55rem 1.3rem;
-      border-radius: 50px;
       font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
+      color: var(--primary-dark);
+      transition: all 0.25s ease;
     }
-
-    .filter-pill.active, .filter-pill:hover {
-      background: var(--accent-gold);
-      color: var(--text-dark);
+    .music-btn.playing .disc {
+      animation: spin 3s linear infinite;
     }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* Story / About Styles */
-    .story-card {
-      background: var(--card-dark);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 3rem;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .story-text h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 2rem;
-      color: var(--accent-gold);
-      margin-bottom: 1rem;
-    }
-
-    .story-text p {
-      color: #cadad1;
-      line-height: 1.8;
-      margin-bottom: 1.2rem;
-      font-size: 0.98rem;
-    }
-
-    .stats-box {
-      background: rgba(4, 26, 16, 0.7);
-      border: 2px dashed var(--border-gold);
-      border-radius: 20px;
-      padding: 2.5rem;
-      text-align: center;
-    }
-
-    /* Map & Contact */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2.5rem;
-    }
-
-    .map-frame-box {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 2px solid var(--border-gold);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-      height: 420px;
-    }
-
-    .map-frame-box iframe {
+    .container {
       width: 100%;
-      height: 100%;
-      border: 0;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      z-index: 10;
     }
 
-    .contact-details-box {
-      background: var(--card-dark);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 2.5rem;
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 16px rgba(255, 77, 109, 0.35);
+      margin: 6px;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 77, 109, 0.45);
+    }
+
+    /* Love Meter */
+    .meter-container {
+      width: 100%;
+      height: 30px;
+      background-color: #ffd6df;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 24px 0 12px;
+      border: 2px solid #fff;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .meter-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff758f, #ff4d6d);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 20px;
+    }
+
+    .meter-text {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .pulse-heart {
+      font-size: 3rem;
+      display: inline-block;
+      margin: 10px 0;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Memory Jar with Note Pop-Out */
+    .jar-stage {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      margin: 10px 0 15px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .info-item {
-      display: flex;
-      gap: 1.2rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .info-item i {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(229, 185, 88, 0.15);
-      color: var(--accent-gold);
-      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
+      justify-content: flex-end;
+      perspective: 1000px;
     }
 
-    .info-content h5 {
-      font-size: 1.05rem;
-      color: var(--accent-gold);
-      margin-bottom: 0.2rem;
-    }
-
-    .info-content p {
-      color: #cadad1;
-      font-size: 0.92rem;
-    }
-
-    /* Footer */
-    footer {
-      background: #020c07;
-      border-top: 1px solid var(--border-gold);
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      color: #8da497;
-      font-size: 0.88rem;
+    .jar-wrapper {
       position: relative;
-      z-index: 1;
+      cursor: pointer;
+      z-index: 5;
+      user-select: none;
+      transition: transform 0.15s ease;
     }
 
-    @media (max-width: 850px) {
-      .hero-heading { font-size: 2.4rem; }
-      .story-card, .contact-layout { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    .jar-wrapper:active {
+      transform: scale(0.95);
+    }
+
+    .jar-icon {
+      font-size: 5.5rem;
+      display: block;
+      filter: drop-shadow(0 10px 14px rgba(255, 77, 109, 0.25));
+    }
+
+    .shake {
+      animation: jarShake 0.4s ease-in-out;
+    }
+
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-8deg) scale(1.05); }
+      40% { transform: rotate(8deg) scale(1.05); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    .launched-note {
+      position: absolute;
+      bottom: 70px;
+      width: 90%;
+      max-width: 380px;
+      background: #fffbf0;
+      border: 2px solid #ffccd5;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: bottom center;
+    }
+
+    .launch-animation {
+      animation: shootOutNote 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shootOutNote {
+      0% { opacity: 0; transform: translateY(40px) scale(0.2) rotate(-15deg); }
+      40% { opacity: 1; }
+      70% { transform: translateY(-130px) scale(1.08) rotate(3deg); }
+      100% { opacity: 1; transform: translateY(-115px) scale(1) rotate(0deg); pointer-events: auto; }
+    }
+
+    .jar-counter {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* Funny Q&A Section */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .quiz-btn {
+      width: 100%;
+      background: #fff;
+      color: var(--text-main);
+      border: 2px solid #ffccd5;
+      padding: 13px 18px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      text-align: left;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin: 0;
+    }
+
+    .quiz-btn:hover {
+      background: #ffeef2;
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .wrong-wiggle {
+      animation: wrongShake 0.4s ease;
+      background: #ffe5ec !important;
+      border-color: #d90429 !important;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .feedback-box {
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 38px;
+      color: #d90429;
+      margin-top: 10px;
+      padding: 0 8px;
+    }
+
+    /* Riddle Gate */
+    .riddle-box {
+      background: #fff0f3;
+      border-left: 4px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      color: var(--primary-dark);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid #ffb3c1;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .error-msg {
+      color: #d90429;
+      font-size: 0.9rem;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* Notebook Envelope with Wax Seal */
+    .envelope-box {
+      background: #ffe5ec;
+      border: 2px dashed var(--primary);
+      border-radius: 16px;
+      padding: 40px 20px;
+      margin: 20px 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .wax-seal {
+      font-size: 3.5rem;
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Realistic Notebook Page */
+    .notebook-sheet {
+      display: none;
+      background: #fff;
+      background-image: 
+        linear-gradient(90deg, transparent 59px, #ffccd5 59px, #ffccd5 61px, transparent 61px),
+        linear-gradient(#f0f0f0 0.1em, transparent 0.1em);
+      background-size: 100% 1.6em;
+      padding: 30px 16px 25px 75px;
+      border-radius: 6px;
+      box-shadow: 4px 6px 20px rgba(0,0,0,0.08);
+      position: relative;
+      text-align: left;
+      transform: rotate(-0.5deg);
+      margin: 15px 0 20px;
+      border: 1px solid #ffe5ec;
+      animation: unfoldNote 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes unfoldNote {
+      0% { opacity: 0; transform: scaleY(0.1) rotate(-3deg); }
+      100% { opacity: 1; transform: scaleY(1) rotate(-0.5deg); }
+    }
+
+    .notebook-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 60px; bottom: 0;
+      width: 2px;
+      background-color: #ff758f;
+    }
+
+    .notebook-sheet p {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1rem;
+      color: #2b2b2b;
+      margin: 0;
+      line-height: 1.6em;
+    }
+
+    /* Tap Sparkle Particles */
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      animation: fadeUp 0.8s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes fadeUp {
+      0% { transform: scale(0.6) translate(0, 0); opacity: 1; }
+      100% { transform: scale(1.4) translate(var(--x), var(--y)); opacity: 0; }
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: rgba(255, 77, 109, 0.4);
+      user-select: none;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Dynamic Animated Botanical Canvas -->
-  <div class="creative-bg-pattern"></div>
-  <canvas id="canvas-particles"></canvas>
+  <!-- Audio Element -->
+  <audio id="bg-audio" loop src="https://actions.google.com/sounds/v1/ambiences/outdoor_water_stream.ogg"></audio>
 
-  <!-- Navigation Bar -->
-  <header>
-    <nav>
-      <a href="javascript:void(0)" onclick="switchPage('home')" class="logo-container">
-        <div class="logo-badge">A</div>
-        <div class="logo-text">
-          <h1>Aarika Tea & Café</h1>
-          <span>બોલે તો અપના Cafe</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="javascript:void(0)" class="nav-link active" onclick="switchPage('home')">Home</a></li>
-        <li><a href="javascript:void(0)" class="nav-link" onclick="switchPage('bestsellers')">Bestsellers</a></li>
-        <li><a href="javascript:void(0)" class="nav-link" onclick="switchPage('menu')">Menu</a></li>
-        <li><a href="javascript:void(0)" class="nav-link" onclick="switchPage('story')">Our Story</a></li>
-        <li><a href="javascript:void(0)" class="nav-link" onclick="switchPage('contact')">Find Us</a></li>
-      </ul>
-      <a href="javascript:void(0)" onclick="switchPage('contact')" class="nav-btn">Visit Us</a>
-    </nav>
-  </header>
+  <!-- Music Floating Widget -->
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+    <span class="disc">🎵</span> <span id="music-text">Play Music</span>
+  </button>
 
-  <!-- PAGE 1: HOME -->
-  <section id="home-page" class="page-section active-page">
-    <div class="hero-center">
-      <div class="brand-emblem-wrap">
-        <div class="dotted-ring"></div>
-        <div class="emblem-icon">
-          <i class="fa-solid fa-mug-saucer"></i>
-        </div>
-        <div class="emblem-text">
-          <h2>Aarika Tea & Café</h2>
-          <span>બોલે તો અપના Cafe</span>
-        </div>
-      </div>
+  <div class="container">
 
-      <div class="hero-gujarati-pill">બોલે તો અપના Cafe</div>
-      <h1 class="hero-heading">A Taste of Home, Every Brew.</h1>
-      <p class="hero-sub">
-        Welcome to your neighborhood haven for slow-simmered Masala Chai, rich artisanal espresso, and authentic warm cafe bites.
-      </p>
-
-      <div class="hero-action-btns">
-        <button class="btn-gold" onclick="switchPage('bestsellers')">Explore Bestsellers</button>
-        <button class="btn-outline" onclick="switchPage('menu')">View Full Menu</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGE 2: BESTSELLERS -->
-  <section id="bestsellers-page" class="page-section">
-    <div class="section-title">
-      <h3>CROWD BESTSELLERS</h3>
-      <p>The signature favorites everyone loves</p>
+    <!-- Screen 1: Welcome -->
+    <div id="screen-welcome" class="screen active">
+      <h1>Heya Femme✨</h1>
+      <div class="pulse-heart">💖</div>
+      <p>So I make a thing that kinda impress you and make happy you ji So Start kara</p>
+      <button onclick="goToScreen('screen-meter')">Start Karo idhr se ap ➜</button>
     </div>
 
-    <div class="cards-grid">
-      <!-- Item 1 -->
-      <div class="menu-card">
-        <div class="card-badge">Top Pick ⭐</div>
-        <div class="card-img"><i class="fa-solid fa-mug-hot"></i></div>
-        <div class="card-content">
-          <h4>Special Masala Chai</h4>
-          <p class="card-desc">Simmered crushed ginger, organic green cardamom, and fresh milk in a rustic kulhad.</p>
-          <div class="card-price">₹40</div>
-          <button class="btn-card">Order At Counter</button>
-        </div>
+    <!-- Screen 2: Love Meter -->
+    <div id="screen-meter" class="screen">
+      <h2>Apna pyar ka meter ji 📈</h2>
+      <p>Toh isma pata Chalaga humara pyar kitna h ji ap button dabata raho aur dekho ji!</p>
+      <div class="pulse-heart" id="meter-heart">🤍</div>
+      <div class="meter-container">
+        <div id="meter-bar" class="meter-bar"></div>
       </div>
-
-      <!-- Item 2 -->
-      <div class="menu-card">
-        <div class="card-badge">Popular</div>
-        <div class="card-img"><i class="fa-solid fa-bread-slice"></i></div>
-        <div class="card-content">
-          <h4>Toasted Bun Maska</h4>
-          <p class="card-desc">Warm, soft oven bun slathered with salted butter and toasted to golden crisp perfection.</p>
-          <div class="card-price">₹50</div>
-          <button class="btn-card">Order At Counter</button>
-        </div>
-      </div>
-
-      <!-- Item 3 -->
-      <div class="menu-card">
-        <div class="card-badge">Chef's Special</div>
-        <div class="card-img"><i class="fa-solid fa-cheese"></i></div>
-        <div class="card-content">
-          <h4>Loaded Chilli Cheese Toast</h4>
-          <p class="card-desc">Crunchy artisan toast topped with spicy herbs, green chillies, and melted cheese blend.</p>
-          <div class="card-price">₹90</div>
-          <button class="btn-card">Order At Counter</button>
-        </div>
-      </div>
-
-      <!-- Item 4 -->
-      <div class="menu-card">
-        <div class="card-badge">Chilled Hit</div>
-        <div class="card-img"><i class="fa-solid fa-glass-water"></i></div>
-        <div class="card-content">
-          <h4>Thick Cold Coffee</h4>
-          <p class="card-desc">Double espresso shot blended with dense ice cream and dark chocolate drizzle.</p>
-          <div class="card-price">₹110</div>
-          <button class="btn-card">Order At Counter</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGE 3: FULL MENU -->
-  <section id="menu-page" class="page-section">
-    <div class="section-title">
-      <h3>OUR COMPLETE MENU</h3>
-      <p>Handcrafted beverages and gourmet quick eats</p>
+      <div id="meter-score" class="meter-text">0%</div>
+      <button id="pump-btn" onclick="pumpLove()">Fill the Heart Hezzu ❤️</button>
+      <button id="meter-next-btn" style="display: none;" onclick="goToScreen('screen-jar')">Ava Memory Jar Kholo✨</button>
     </div>
 
-    <div class="filter-bar">
-      <button class="filter-pill active" onclick="filterItems('all', this)">All Items</button>
-      <button class="filter-pill" onclick="filterItems('tea', this)">Speciality Teas</button>
-      <button class="filter-pill" onclick="filterItems('coffee', this)">Coffee & Coolers</button>
-      <button class="filter-pill" onclick="filterItems('snacks', this)">Snacks & Sandwiches</button>
-    </div>
-
-    <div class="cards-grid" id="fullMenuGrid">
-      <div class="menu-card" data-cat="tea">
-        <div class="card-img"><i class="fa-solid fa-leaf"></i></div>
-        <div class="card-content">
-          <h4>Adrak Elaichi Chai</h4>
-          <p class="card-desc">Classic blend of fiery ginger and sweet cardamom.</p>
-          <div class="card-price">₹30</div>
-          <button class="btn-card">Add to Order</button>
+    <!-- Screen 3: Memory Jar -->
+    <div id="screen-jar" class="screen">
+      <h2>Little Jar of my small thoughts 🍯</h2>
+      <p> Tama Jarr press karta roo new new thought jova ji!</p>
+      
+      <div class="jar-stage">
+        <div class="launched-note" id="floating-note"></div>
+        <div class="jar-wrapper" id="jar-box" onclick="pullNote()">
+          <span class="jar-icon">🫙</span>
         </div>
       </div>
 
-      <div class="menu-card" data-cat="tea">
-        <div class="card-img"><i class="fa-solid fa-mug-hot"></i></div>
-        <div class="card-content">
-          <h4>Kesar Ukado</h4>
-          <p class="card-desc">Golden saffron brew with immunity spices and milk.</p>
-          <div class="card-price">₹60</div>
-          <button class="btn-card">Add to Order</button>
-        </div>
-      </div>
+      <div class="jar-counter" id="jar-counter">Notes unraveled: 0 / 4</div>
+      <div style="font-size:0.85rem; color:var(--text-muted); font-style:italic;" id="jar-hint">👆 Tap the jar to pull out a note</div>
 
-      <div class="menu-card" data-cat="coffee">
-        <div class="card-img"><i class="fa-solid fa-mug-saucer"></i></div>
-        <div class="card-content">
-          <h4>Artisan Cappuccino</h4>
-          <p class="card-desc">Single-origin dark roast with velvety steamed foam.</p>
-          <div class="card-price">₹90</div>
-          <button class="btn-card">Add to Order</button>
-        </div>
-      </div>
-
-      <div class="menu-card" data-cat="snacks">
-        <div class="card-img"><i class="fa-solid fa-burger"></i></div>
-        <div class="card-content">
-          <h4>Grilled Veg Club Sandwich</h4>
-          <p class="card-desc">Triple layered sandwich with mint chutney and veggies.</p>
-          <div class="card-price">₹80</div>
-          <button class="btn-card">Add to Order</button>
-        </div>
+      <div style="margin-top: 15px;">
+        <button id="jar-next-btn" style="display: none;" onclick="goToScreen('screen-quiz')">Answer Quick Questions 💭</button>
       </div>
     </div>
-  </section>
 
-  <!-- PAGE 4: OUR STORY -->
-  <section id="story-page" class="page-section">
-    <div class="section-title">
-      <h3>OUR HERITAGE</h3>
-      <p>The story of how Aarika came to life</p>
+    <!-- Screen 4: Funny Interactive Q&A -->
+    <div id="screen-quiz" class="screen">
+      <h2>Quiz Time! 🧐</h2>
+      <p id="quiz-question" style="font-weight: 600; color: var(--primary-dark);">Question text</p>
+      
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="feedback-box" id="quiz-feedback"></div>
     </div>
 
-    <div class="story-card">
-      <div class="story-text">
-        <h4>Brewed with Tradition & Passion</h4>
+    <!-- Screen 5: Riddle Gate -->
+    <div id="screen-riddle" class="screen">
+      <h2>The Secret Lock 🗝️</h2>
+      <p>Baby Solve this riddle and Kholo ek Secret Prem patra :</p>
+      <div class="riddle-box">
+        "Ek ladka hai jo kehta hai ki usse koi control nahi kar sakta.
+        Apni marzi se sota hai, apni marzi se uthta hai,
+        aur kehta hai ki “main kisi ki nahi sunta.”
+        Phir ek ladki ka message aata hai…
+        aur woh 2 second mein online. 😂
+        Uski ek smile mood theek kar deti hai,
+        ek “hmm” tension de deti hai.
+        Toh kon h vo??
+      </div>
+      <input type="text" id="riddle-input" placeholder="Type your answer..." onkeypress="handleEnter(event)" />
+      <div id="riddle-error" class="error-msg"></div>
+      <button onclick="checkRiddle()">Unlock Envelope 💌</button>
+    </div>
+
+    <!-- Screen 6: Wax Seal & Notebook Letter -->
+    <div id="screen-letter" class="screen">
+      <h2>To My Favoritiest Person 💌</h2>
+      
+      <div class="envelope-box" id="wax-envelope" onclick="breakSeal()">
+        <div class="wax-seal">💌</div>
+        <p style="margin: 10px 0 0; font-weight: 600; color: var(--primary-dark);">Tap the seal to break open your letter!</p>
+      </div>
+
+      <div class="notebook-sheet" id="notebook-letter">
         <p>
-          Aarika Tea & Café was born out of a simple belief: tea is not just a drink; it is an emotion. Rooted in the tagline <strong>"બોલે તો અપના Cafe"</strong>, we built a place where strangers meet as friends and every cup is prepared with care.
-        </p>
-        <p>
-          Every ingredient from our hand-pounded spices to locally roasted coffee beans is selected to deliver warmth and unforgettable taste.
+          Hey you,<br><br>
+          Beta javu atlu bdhu na thay sad sad Ik tamara periods bhi chala che ana ek baju mu ana ek baju ghar vada avu kara pai bhar kya avu thasa mara joda saru avu na vicharo ji tama mu haal ana pela avu thai jau chu kadi kadi pan mu tamna kadi atlu aa nahi thava dau ik aa family vadu permanent haal kai lai nahi saktu mu pan haal tama atla dukhi na thau na mu chu na tamna khush karva humasha 24/7 ji tamna kai thay mu chu na ji ana aa je thyu any ek vastu thay mu tamna aa vastu ma khush kari saku ana kai saku ka hezz mu che na beta ana tamara har Khushi mata mu chu na beta ana vaat che apdi aa toh ava normal normal thodo raa atlu bdhu thaya pai normal rahvanu try karya toh avu thay beta vn pn beta haal che ghar ni vaat toh tma atla aa na thau aa biju ghar tamna humasha khushi khushi ana Khushi j apsa ana sivay kai nahi apa tama atla nirash nirash rahsu toh aa ghar bhi nirash nirash thai jasa toh tama hezz atla aa na thau bas thodak months che aa kadhvana che Pachi tamna tamari freedom madi jasa ana haal jatli mada ama tamna mu atlu aa karis ka tamna nirash nu ek moko nahi apu Eji bhi che biju joto roo ana bas nirash na thau na hezz<br><br>
+          I love you endlessly. ❤️
         </p>
       </div>
 
-      <div class="stats-box">
-        <h4 style="color: var(--accent-gold); font-size: 2.2rem; margin-bottom: 0.3rem;">35,000+</h4>
-        <p style="color: #9eb5a9; margin-bottom: 1.5rem;">Happy Cups Served</p>
-        <h4 style="color: var(--accent-gold); font-size: 2.2rem; margin-bottom: 0.3rem;">4.9 / 5.0</h4>
-        <p style="color: #9eb5a9;">Patron Rating</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGE 5: MAP & LOCATION -->
-  <section id="contact-page" class="page-section">
-    <div class="section-title">
-      <h3>VISIT AARIKA CAFÉ</h3>
-      <p>Locate us or drop by for your daily tea time</p>
+      <button id="replay-btn" style="display: none;" onclick="restartExperience()">Replay From Start ↺</button>
     </div>
 
-    <div class="contact-layout">
-      <div class="map-frame-box">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117436.42784841961!2d72.5004297316719!3d23.099885836437637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
+  </div>
 
-      <div class="contact-details-box">
-        <div>
-          <div class="info-item">
-            <i class="fa-solid fa-location-dot"></i>
-            <div class="info-content">
-              <h5>Location</h5>
-              <p>Main Boulevard Circle, Gujarat, India</p>
-            </div>
-          </div>
-
-          <div class="info-item">
-            <i class="fa-solid fa-clock"></i>
-            <div class="info-content">
-              <h5>Timings</h5>
-              <p>Monday – Sunday: 7:00 AM to 11:30 PM</p>
-            </div>
-          </div>
-
-          <div class="info-item">
-            <i class="fa-solid fa-phone"></i>
-            <div class="info-content">
-              <h5>Call for Table / Orders</h5>
-              <p>+91 98765 43210</p>
-            </div>
-          </div>
-        </div>
-
-        <a href="https://maps.google.com" target="_blank" class="btn-gold" style="text-align:center; text-decoration:none;">Open in Google Maps</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>Aarika Tea & Café | બોલે તો અપના Cafe | Copyright © 2026</p>
-  </footer>
-
-  <!-- Scripts -->
   <script>
-    // Tabbed Multi-page Switcher
-    function switchPage(pageId) {
-      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
-      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      setTimeout(() => {
+        document.getElementById(screenId).classList.add('active');
+      }, 150);
+    }
 
-      const target = document.getElementById(`${pageId}-page`);
-      if (target) target.classList.add('active-page');
+    // Music Player Controller
+    let isPlaying = false;
+    function toggleMusic() {
+      const audio = document.getElementById('bg-audio');
+      const btn = document.getElementById('music-btn');
+      const txt = document.getElementById('music-text');
+      
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          btn.classList.add('playing');
+          txt.textContent = "Playing...";
+        }).catch(() => {
+          txt.textContent = "Click again!";
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        btn.classList.remove('playing');
+        txt.textContent = "Play Music";
+      }
+    }
 
-      const links = document.querySelectorAll('.nav-link');
-      links.forEach(l => {
-        if (l.innerText.toLowerCase().includes(pageId)) {
-          l.classList.add('active');
-        }
+    // Love Meter Logic
+    let loveCount = 0;
+    function pumpLove() {
+      const bar = document.getElementById('meter-bar');
+      const text = document.getElementById('meter-score');
+      const heart = document.getElementById('meter-heart');
+      const pumpBtn = document.getElementById('pump-btn');
+      const nextBtn = document.getElementById('meter-next-btn');
+
+      loveCount += 25;
+      if (loveCount < 100) {
+        bar.style.width = loveCount + '%';
+        text.textContent = loveCount + '%';
+        heart.textContent = '💛';
+      } else if (loveCount === 100) {
+        bar.style.width = '100%';
+        text.textContent = '100% ❤️';
+        heart.textContent = '💖';
+      } else {
+        bar.style.width = '100%';
+        text.textContent = 'Off the charts! (1,000,000%) 🔥';
+        heart.textContent = '💘';
+        pumpBtn.style.display = 'none';
+        nextBtn.style.display = 'inline-block';
+      }
+    }
+
+    // Memory Jar Pop-Out Animation Logic
+    const secretNotes = [
+      "✨ That Smile of Yours When i See my day is fully bright.",
+      "☕ When you meet me and saw me and you laugh and me in my mind Hayyyyy...",
+      "🍕 Ya hezz ek promise che ej like i never stopping love you ji....",
+      "🌟 Last not the least I will try my Best to Become the best person of your life..."
+    ];
+    let noteIdx = 0;
+    let isAnimating = false;
+
+    function pullNote() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const jar = document.getElementById('jar-box');
+      const note = document.getElementById('floating-note');
+      const counter = document.getElementById('jar-counter');
+      const hint = document.getElementById('jar-hint');
+      const nextBtn = document.getElementById('jar-next-btn');
+
+      jar.classList.add('shake');
+      setTimeout(() => jar.classList.remove('shake'), 400);
+
+      note.classList.remove('launch-animation');
+      note.textContent = secretNotes[noteIdx % secretNotes.length];
+      
+      void note.offsetWidth;
+      note.classList.add('launch-animation');
+
+      noteIdx++;
+      counter.textContent = `Notes unraveled: ${Math.min(noteIdx, secretNotes.length)} / ${secretNotes.length}`;
+
+      if (noteIdx < secretNotes.length) {
+        hint.textContent = "👆 Tap the jar again for another note!";
+      } else {
+        hint.textContent = "✨ All notes unlocked!";
+        nextBtn.style.display = 'inline-block';
+      }
+
+      setTimeout(() => { isAnimating = false; }, 750);
+    }
+
+    // --- FUNNY QUIZ DATA & LOGIC ---
+    const funnyQuestions = [
+      {
+        q: "Which word i most say you to?",
+        options: [
+          { text: "Bachaa", correct: true },
+          { text: "Kutri", correct: false, error: "❌ Tum aisa samajta hu ma ye bolta hu jyda tumha." },
+          { text: "Dayan", correct: false, error: "❌ Aa tama cho pan wrong ji!" }
+        ]
+      },
+      {
+        q: "What i like most in you?",
+        options: [
+          { text: "Your Figure", correct: false, error: "❌ Umm pasand toh h per jo jyda h vo iska samna kuch nahi h ji" },
+          { text: "Your Eyes", correct: true },
+          { text: "Your anger", correct: false, error: "❌ Ha Mtlb mana dilayu ho fir maja hi aata h per still not the best pic" }
+        ]
+      },
+      {
+        q: "Who loves the other person more?",
+        options: [
+          { text: "I do (Of course me)", correct: true },
+          { text: "Equal 50/50", correct: false, error: "❌ Nice Veham apka ji ,but the meter proved that My love is big" }
+        ]
+      }
+    ];
+
+    let currentQIdx = 0;
+
+    function renderQuiz() {
+      const qData = funnyQuestions[currentQIdx];
+      document.getElementById('quiz-question').textContent = qData.q;
+      const optsBox = document.getElementById('quiz-options');
+      const feedback = document.getElementById('quiz-feedback');
+      
+      optsBox.innerHTML = '';
+      feedback.textContent = '';
+
+      qData.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-btn';
+        btn.textContent = opt.text;
+        
+        btn.onclick = () => {
+          if (opt.correct) {
+            feedback.style.color = '#2b9348';
+            feedback.textContent = '✨ Correct! Aaga Badhu...';
+            setTimeout(() => {
+              currentQIdx++;
+              if (currentQIdx < funnyQuestions.length) {
+                renderQuiz();
+              } else {
+                goToScreen('screen-riddle');
+              }
+            }, 700);
+          } else {
+            btn.classList.add('wrong-wiggle');
+            setTimeout(() => btn.classList.remove('wrong-wiggle'), 450);
+            feedback.style.color = '#d90429';
+            feedback.textContent = opt.error;
+          }
+        };
+
+        optsBox.appendChild(btn);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderQuiz();
+
+    // Riddle Logic
+    function checkRiddle() {
+    const val = document.getElementById('riddle-input').value.trim().toLowerCase();
+    const err = document.getElementById('riddle-error');
+  
+  // REPLACE 'name' WITH YOUR DESIRED PASSWORD / KEYWORD
+    if (val.includes('Femme') || val.includes('femme')) { 
+     err.textContent = '';
+     goToScreen('screen-letter');
+  } else {
+     // Change this hint to match your new password
+      err.textContent = 'Not quite! Hint: Think about what people call you by ✨';
+  }
+}
+
+    function handleEnter(e) {
+      if (e.key === 'Enter') checkRiddle();
     }
 
-    // Category Filter for Menu
-    function filterItems(cat, btn) {
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
+    // Break Wax Seal Action
+    function breakSeal() {
+      document.getElementById('wax-envelope').style.display = 'none';
+      document.getElementById('notebook-letter').style.display = 'block';
+      document.getElementById('replay-btn').style.display = 'inline-block';
 
-      const cards = document.querySelectorAll('#fullMenuGrid .menu-card');
-      cards.forEach(card => {
-        if (cat === 'all' || card.dataset.cat === cat) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff4d6d', '#ff758f', '#ffd1dc', '#fff']
       });
     }
 
-    // Floating Golden Dust Particle Canvas
-    const canvas = document.getElementById('canvas-particles');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    class Particle {
-      constructor() { this.reset(); }
-      reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = canvas.height + Math.random() * 40;
-        this.radius = Math.random() * 2 + 1;
-        this.speedY = Math.random() * 0.7 + 0.3;
-        this.speedX = (Math.random() - 0.5) * 0.4;
-        this.opacity = Math.random() * 0.5 + 0.2;
-      }
-      update() {
-        this.y -= this.speedY;
-        this.x += this.speedX;
-        if (this.y < -10) this.reset();
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(229, 185, 88, ${this.opacity})`;
-        ctx.fill();
-      }
+    // Reset Flow
+    function restartExperience() {
+      loveCount = 0;
+      noteIdx = 0;
+      currentQIdx = 0;
+      document.getElementById('meter-bar').style.width = '0%';
+      document.getElementById('meter-score').textContent = '0%';
+      document.getElementById('meter-heart').textContent = '🤍';
+      document.getElementById('pump-btn').style.display = 'inline-block';
+      document.getElementById('meter-next-btn').style.display = 'none';
+      document.getElementById('jar-next-btn').style.display = 'none';
+      document.getElementById('floating-note').classList.remove('launch-animation');
+      document.getElementById('jar-hint').textContent = '👆 Tap the jar to pull out a note';
+      document.getElementById('jar-counter').textContent = `Notes unraveled: 0 / ${secretNotes.length}`;
+      document.getElementById('riddle-input').value = '';
+      document.getElementById('wax-envelope').style.display = 'block';
+      document.getElementById('notebook-letter').style.display = 'none';
+      document.getElementById('replay-btn').style.display = 'none';
+      renderQuiz();
+      goToScreen('screen-welcome');
     }
 
-    for (let i = 0; i < 35; i++) particles.push(new Particle());
+    // Floating Sparkles on Tap
+    window.addEventListener('click', (e) => {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'tap-sparkle';
+      sparkle.textContent = ['✨', '💖', '🌸', '⭐'][Math.floor(Math.random() * 4)];
+      sparkle.style.left = e.clientX + 'px';
+      sparkle.style.top = e.clientY + 'px';
+      sparkle.style.setProperty('--x', (Math.random() - 0.5) * 80 + 'px');
+      sparkle.style.setProperty('--y', (Math.random() - 0.5) * 80 + 'px');
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 800);
+    });
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animate);
+    // Background Hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3.5 + Math.random() * 3 + 's';
+      heart.style.fontSize = 14 + Math.random() * 18 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6500);
     }
-    animate();
+    setInterval(createHeart, 450);
   </script>
 </body>
 </html>
